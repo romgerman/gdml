@@ -2,7 +2,9 @@
 
 #include <godot_cpp/classes/resource_format_saver.hpp>
 
-namespace godot {
+using namespace godot;
+
+namespace gdml {
 
 class GdmlScriptResourceFormatSaver : public ResourceFormatSaver {
 	GDCLASS(GdmlScriptResourceFormatSaver, ResourceFormatSaver);
@@ -19,4 +21,4 @@ public:
 	static void unregister_in_godot();
 };
 
-} //namespace godot
+} //namespace gdml

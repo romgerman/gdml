@@ -29,18 +29,18 @@ using namespace godot;
 void initialize_gdml_module(ModuleInitializationLevel p_level) {
 	switch (p_level) {
 		case MODULE_INITIALIZATION_LEVEL_SCENE: {
-			GDREGISTER_CLASS(GdmlScript);
-			GDREGISTER_CLASS(GdmlScriptLanguage);
-			GDREGISTER_CLASS(GdmlScriptResourceFormatLoader);
-			GDREGISTER_CLASS(GdmlScriptResourceFormatSaver);
-			GDREGISTER_CLASS(GdmlSyntaxHighlighter);
+			GDREGISTER_CLASS(gdml::GdmlScript);
+			GDREGISTER_CLASS(gdml::GdmlScriptLanguage);
+			GDREGISTER_CLASS(gdml::GdmlScriptResourceFormatLoader);
+			GDREGISTER_CLASS(gdml::GdmlScriptResourceFormatSaver);
+			GDREGISTER_CLASS(gdml::GdmlSyntaxHighlighter);
 
 			GDREGISTER_CLASS(reactive::GDMLAtom);
 			GDREGISTER_CLASS(gdml::GDMLResult);
 			GDREGISTER_CLASS(gdml::GDMLRenderer);
 			GDREGISTER_CLASS(global::GDML);
 
-			GDREGISTER_CLASS(GDMLNode);
+			GDREGISTER_CLASS(gdml::GDMLNode);
 			GDREGISTER_CLASS(gdml::GDMLDecorator);
 			GDREGISTER_CLASS(gdml::GDMLFunction);
 
@@ -51,15 +51,15 @@ void initialize_gdml_module(ModuleInitializationLevel p_level) {
 			GDREGISTER_CLASS(gdml::GDMLTransitionExit);
 			GDREGISTER_CLASS(gdml::GDMLDecorator_transition);
 
-			GdmlScriptLanguage::get_or_create_singleton();
-			GdmlScriptResourceFormatLoader::register_in_godot();
-			GdmlScriptResourceFormatSaver::register_in_godot();
+			gdml::GdmlScriptLanguage::get_or_create_singleton();
+			gdml::GdmlScriptResourceFormatLoader::register_in_godot();
+			gdml::GdmlScriptResourceFormatSaver::register_in_godot();
 		} break;
 
 		case MODULE_INITIALIZATION_LEVEL_EDITOR: {
-			GDREGISTER_CLASS(GdmlEditorPlugin);
+			GDREGISTER_CLASS(gdml::GdmlEditorPlugin);
 
-			EditorPlugins::add_by_type<GdmlEditorPlugin>();
+			EditorPlugins::add_by_type<gdml::GdmlEditorPlugin>();
 		} break;
 	}
 
@@ -73,13 +73,13 @@ void uninitialize_gdml_module(ModuleInitializationLevel p_level) {
 
 	switch (p_level) {
 		case MODULE_INITIALIZATION_LEVEL_SCENE: {
-			GdmlScriptResourceFormatSaver::unregister_in_godot();
-			GdmlScriptResourceFormatLoader::unregister_in_godot();
-			GdmlScriptLanguage::delete_singleton();
+			gdml::GdmlScriptResourceFormatSaver::unregister_in_godot();
+			gdml::GdmlScriptResourceFormatLoader::unregister_in_godot();
+			gdml::GdmlScriptLanguage::delete_singleton();
 		} break;
 
 		case MODULE_INITIALIZATION_LEVEL_EDITOR: {
-			EditorPlugins::remove_by_type<GdmlEditorPlugin>();
+			EditorPlugins::remove_by_type<gdml::GdmlEditorPlugin>();
 		} break;
 	}
 }

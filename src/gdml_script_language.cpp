@@ -14,7 +14,7 @@
 
 using namespace godot;
 
-namespace godot {
+namespace gdml {
 
 GdmlScriptLanguage *GdmlScriptLanguage::instance = nullptr;
 

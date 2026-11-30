@@ -9,7 +9,7 @@
 
 using namespace godot;
 
-namespace godot {
+namespace gdml {
 
 void GDMLNode::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_markup", "p_markup"), &GDMLNode::set_markup);

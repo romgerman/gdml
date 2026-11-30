@@ -147,7 +147,7 @@ Ref<GDMLResult> GDMLRenderer::render_string(Node *p_root, const String &p_source
 	return out;
 }
 
-Ref<GDMLResult> GDMLRenderer::render_markup(Node *p_root, GdmlScript *p_script, godot::Array variables) {
+Ref<GDMLResult> GDMLRenderer::render_markup(godot::Node *p_root, GdmlScript *p_script, godot::Array variables) {
 	return render_string(p_root, p_script->get_source_code(), variables);
 }
 

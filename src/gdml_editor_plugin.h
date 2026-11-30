@@ -3,7 +3,9 @@
 #include <godot_cpp/classes/editor_plugin.hpp>
 #include <godot_cpp/classes/editor_syntax_highlighter.hpp>
 
-namespace godot {
+using namespace godot;
+
+namespace gdml {
 
 class GdmlEditorPlugin : public EditorPlugin {
 	GDCLASS(GdmlEditorPlugin, EditorPlugin);
@@ -18,4 +20,4 @@ public:
 	void _exit_tree() override;
 };
 
-} //namespace godot
+} //namespace gdml

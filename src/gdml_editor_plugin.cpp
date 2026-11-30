@@ -7,7 +7,7 @@
 
 using namespace godot;
 
-namespace godot {
+namespace gdml {
 
 void GdmlEditorPlugin::_bind_methods() {}
 

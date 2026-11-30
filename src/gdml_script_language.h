@@ -7,7 +7,12 @@
 #include <godot_cpp/classes/editor_file_system_directory.hpp>
 
 namespace godot {
-class GdmlNode;
+	class GdmlNode;
+}
+
+using namespace godot;
+
+namespace gdml {
 
 class GdmlScriptLanguage : public ScriptLanguageExtension {
 	GDCLASS(GdmlScriptLanguage, ScriptLanguageExtension)
@@ -73,4 +78,4 @@ public:
 	static void delete_singleton();
 };
 
-} //namespace godot
+} //namespace gdml

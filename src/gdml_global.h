@@ -3,7 +3,6 @@
 #include "gdml_atom.h"
 
 #include <godot_cpp/classes/object.hpp>
-#include <godot_cpp/variant/callable.hpp>
 
 namespace global {
 

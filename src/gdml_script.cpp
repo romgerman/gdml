@@ -6,6 +6,8 @@
 
 using namespace godot;
 
+namespace gdml {
+
 void GdmlScript::_bind_methods() {}
 
 Error GdmlScript::_reload(bool p_keep_state) {
@@ -69,4 +71,6 @@ bool GdmlScript::_can_instantiate() const {
 
 TypedArray<Dictionary> GdmlScript::_get_documentation() const {
 	return {};
+}
+
 }

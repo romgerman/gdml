@@ -10,6 +10,8 @@
 
 using namespace godot;
 
+namespace gdml {
+
 static Ref<GdmlScriptResourceFormatLoader> instance;
 
 void GdmlScriptResourceFormatLoader::_bind_methods() {}
@@ -59,4 +61,6 @@ void GdmlScriptResourceFormatLoader::register_in_godot() {
 void GdmlScriptResourceFormatLoader::unregister_in_godot() {
 	ResourceLoader::get_singleton()->remove_resource_format_loader(instance);
 	instance.unref();
+}
+
 }

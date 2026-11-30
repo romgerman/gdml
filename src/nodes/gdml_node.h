@@ -5,21 +5,18 @@
 #include "gdml_atom.h"
 
 namespace gdml {
-	class GDMLRenderer;
-	class GDMLResult;
-}
 
-namespace godot {
-
+class GDMLRenderer;
+class GDMLResult;
 class GdmlScript;
 
-class GDMLNode : public Control {
-	GDCLASS(GDMLNode, Control)
+class GDMLNode : public godot::Control {
+	GDCLASS(GDMLNode, godot::Control)
 
 private:
-	Ref<GdmlScript> _markup;
-	Ref<gdml::GDMLRenderer> _renderer;
-	Ref<gdml::GDMLResult> _renderer_result;
+	godot::Ref<GdmlScript> _markup;
+	godot::Ref<GDMLRenderer> _renderer;
+	godot::Ref<GDMLResult> _renderer_result;
 	bool m_render_in_editor = true;
 	bool m_nodes_preview_enabled = false;
 	godot::Node *temp_owner = nullptr;
@@ -40,8 +37,8 @@ public:
 
 	// API
 
-	void set_markup(const Ref<GdmlScript> &p_markup);
-	Ref<GdmlScript> get_markup();
+	void set_markup(const godot::Ref<GdmlScript> &p_markup);
+	godot::Ref<GdmlScript> get_markup();
 
 	void set_render_in_editor(bool p_enabled);
 	bool get_render_in_editor();
@@ -49,13 +46,13 @@ public:
 	void set_is_nodes_preview_enabled(bool p_enabled);
 	bool get_is_nodes_preview_enabled();
 
-	Ref<reactive::GDMLAtom> get_variable(String p_name);
-	Variant get_variable_value(String p_name);
-	void set_variable_value(String p_name, Variant value);
+	godot::Ref<reactive::GDMLAtom> get_variable(godot::String p_name);
+	godot::Variant get_variable_value(godot::String p_name);
+	void set_variable_value(godot::String p_name, godot::Variant value);
 
 	godot::Error connect_signal(godot::String p_signal_name, godot::Callable p_callable, uint32_t p_flags = 0U);
 
-	void use_effect(Callable p_fn);
+	void use_effect(godot::Callable p_fn);
 };
 
 }

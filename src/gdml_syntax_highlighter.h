@@ -10,7 +10,9 @@ namespace ts {
 class Node;
 }
 
-namespace godot {
+using namespace godot;
+
+namespace gdml {
 
 class GdmlSyntaxHighlighter : public SyntaxHighlighter {
 	GDCLASS(GdmlSyntaxHighlighter, SyntaxHighlighter)

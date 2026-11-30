@@ -2,7 +2,9 @@
 
 #include <godot_cpp/classes/script_extension.hpp>
 
-namespace godot {
+using namespace godot;
+
+namespace gdml {
 
 class GdmlScript : public ScriptExtension {
 	GDCLASS(GdmlScript, ScriptExtension)
@@ -32,9 +34,6 @@ public:
 	void _placeholder_erased(void *p_placeholder) override;
 	bool _can_instantiate() const override;
 	TypedArray<Dictionary> _get_documentation() const override;
-
-public:
-	//void render();
 };
 
-} //namespace godot
+} //namespace gdml

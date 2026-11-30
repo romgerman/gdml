@@ -11,7 +11,7 @@
 
 using namespace godot;
 
-namespace godot {
+namespace gdml {
 
 void GdmlSyntaxHighlighter::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_syntax_highlighting", "text", "line"), &GdmlSyntaxHighlighter::get_syntax_highlighting);
