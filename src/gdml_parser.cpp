@@ -37,8 +37,7 @@ bool GdmlTextSpan::isEmpty() const {
 
 namespace godot {
 
-GdmlParser::GdmlParser() :
-		m_parser(ts_parser_new(), ts_parser_delete) {
+GdmlParser::GdmlParser() : m_parser(ts_parser_new(), ts_parser_delete) {
 	if (!ts_parser_set_language(m_parser.get(), tree_sitter_gdml())) {
 		print_error("Cannot use the tree-sitter grammar");
 	}
@@ -79,7 +78,7 @@ std::unique_ptr<SourceFileNode> GdmlParser::parse(const String &text) {
 }
 
 void GdmlParser::collectSyntaxErrors(ts::Node node) {
-	if (!node.hasError()){
+	if (!node.hasError()) {
 		return;
 	}
 
@@ -701,4 +700,4 @@ void GdmlParser::pushError(const String &error, const ts::Node &node) {
 	parse_errors.push_back(err);
 }
 
-}
+} //namespace godot

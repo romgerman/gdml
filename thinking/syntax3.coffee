@@ -57,3 +57,31 @@ MarginContainer {
         }
     }
 }
+
+# Thinking about slots
+
+component Article(title, subtitle) = VBoxContainer {
+	Label {
+		text: title
+	}
+
+	Label {
+		text: subtitle
+	}
+
+	[content]
+	[footer]
+}
+
+Article {
+	title: "Hello"
+	subtitle: "World!"
+
+	[content] = VBoxContainer {
+		# ...
+	}
+
+	[footer] = Label {
+		text: "(c) 2026"
+	}
+}

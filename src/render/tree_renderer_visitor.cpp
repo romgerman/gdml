@@ -1,4 +1,5 @@
 #include "tree_renderer_visitor.h"
+
 #include "gdml_renderer.h"
 #include "gdml_decorator.h"
 #include "fragment.hpp"
@@ -679,8 +680,6 @@ bool TreeRendererVisitor::trySetVariantProperty(Variant &root_variant, Variant &
 
 bool TreeRendererVisitor::connectSignal(Variant &root_variant, Variant &variant, const String &signal_name, godot::ExpressionNode *expr_node) {
 	Object *obj = variant.get_validated_object();
-	
-	// -> TODO: make it possible to bind arguments to signals
 
 	if (expr_node->type == godot::GDMLNodeType::IDENTIFIER_EXPRESSION) {
 		// Simple signal connection

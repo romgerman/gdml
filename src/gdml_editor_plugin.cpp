@@ -12,6 +12,7 @@ namespace gdml {
 void GdmlEditorPlugin::_bind_methods() {}
 
 void GdmlEditorPlugin::_enter_tree() {
+	// This fixes a bug in older Godot versions (iirc)
 	if (ResourceLoader::get_singleton()->exists("res://addons/gdml/gdml_syntax_highlighter.gd")) {
 		Ref<Script> highlighter_script = ResourceLoader::get_singleton()->load("res://addons/gdml/gdml_syntax_highlighter.gd");
 		Ref<EditorSyntaxHighlighter> default_highlighter = memnew(EditorSyntaxHighlighter);
@@ -30,4 +31,4 @@ void GdmlEditorPlugin::_exit_tree() {
 	}
 }
 
-}
+} // namespace gdml

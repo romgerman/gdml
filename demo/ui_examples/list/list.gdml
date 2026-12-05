@@ -41,10 +41,10 @@ ScrollContainer(anchors(0, 0, 1, 1)) {
 		@for i, value in items {
 			PanelContainer(
 				ref(item_refs, i),
-				transition(GDMLTransitionEnter {
+				transition(&GDMLTransitionEnter {
 					tween_factory: trans_in
 					enabled: is_trans_enabled
-				}, GDMLTransitionExit {
+				}, &GDMLTransitionExit {
 					tween_factory: trans_out
 					enabled: is_trans_enabled
 				})

@@ -4,11 +4,27 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build-scons",
+            "label": "Build Scons Dev Debug",
             "type": "process",
             "command": "scons",
             "args": [
                 "dev_build=yes",
+                "platform=windows"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "isBuildCommand": true
+        },
+		{
+            "label": "Build Scons No Dev Debug",
+            "type": "process",
+            "command": "scons",
+            "args": [
+                "dev_build=no",
                 "platform=windows"
             ],
             "options": {

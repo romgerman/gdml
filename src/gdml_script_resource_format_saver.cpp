@@ -14,9 +14,7 @@ static Ref<GdmlScriptResourceFormatSaver> instance;
 
 void GdmlScriptResourceFormatSaver::_bind_methods() {}
 
-Error GdmlScriptResourceFormatSaver::_save(const Ref<Resource> &resource,
-		const String &p_path,
-		uint32_t flags) {
+Error GdmlScriptResourceFormatSaver::_save(const Ref<Resource> &resource, const String &p_path, uint32_t flags) {
 	Ref<GdmlScript> script = resource;
 	ERR_FAIL_COND_V(script.is_null(), ERR_INVALID_PARAMETER);
 
@@ -57,4 +55,4 @@ void GdmlScriptResourceFormatSaver::unregister_in_godot() {
 	instance.unref();
 }
 
-}
+} // namespace gdml

@@ -56,6 +56,10 @@ void GdmlScriptLanguage::_finish() {}
 
 void GdmlScriptLanguage::_frame() {}
 
+TypedArray<Dictionary> GdmlScriptLanguage::_debug_get_current_stack_info() {
+	return TypedArray<Dictionary>();
+}
+
 void GdmlScriptLanguage::_thread_enter() {}
 
 void GdmlScriptLanguage::_thread_exit() {}

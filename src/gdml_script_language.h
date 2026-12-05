@@ -34,6 +34,7 @@ public:
 	void _init() override;
 	void _finish() override;
 	void _frame() override;
+	TypedArray<Dictionary> _debug_get_current_stack_info() override;
 
 	void _thread_enter() override;
 	void _thread_exit() override;

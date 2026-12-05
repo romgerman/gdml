@@ -12,6 +12,8 @@ void GDMLAtom::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_value"), &GDMLAtom::get_value);
 	ClassDB::bind_method(D_METHOD("set_value", "_value"), &GDMLAtom::set_value);
 
+	ClassDB::bind_method(D_METHOD("get_name"), &GDMLAtom::get_name);
+	
 	ADD_PROPERTY(
 		PropertyInfo(Variant::NIL, "value", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT & ~PROPERTY_USAGE_EDITOR),
 		"set_value",
@@ -19,8 +21,6 @@ void GDMLAtom::_bind_methods() {
 	);
 
 	ADD_SIGNAL(MethodInfo("changed"));
-
-	ClassDB::bind_method(D_METHOD("get_name"), &GDMLAtom::get_name);
 }
 
 void GDMLAtom::create(StringName p_name, Variant p_initial_value) {
@@ -115,4 +115,4 @@ StringName GDMLAtom::get_name() {
 	return m_name;
 }
 
-}
+} // namespace reactive

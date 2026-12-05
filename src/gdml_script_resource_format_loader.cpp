@@ -43,7 +43,6 @@ Variant GdmlScriptResourceFormatLoader::_load(const String &p_path, const String
 		return ERR_CANT_CREATE;
 	}
 
-	//script->set_path(p_original_path);
 	script->set_source_code(FileAccess::get_file_as_string(p_path));
 	Error status = script->reload();
 	if (status == OK) {
@@ -63,4 +62,4 @@ void GdmlScriptResourceFormatLoader::unregister_in_godot() {
 	instance.unref();
 }
 
-}
+} // namespace gdml
