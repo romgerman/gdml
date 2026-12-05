@@ -68,22 +68,26 @@ void GDMLNode::_notification(int p_what) {
 		}
 	} break;
 	case NOTIFICATION_EDITOR_PRE_SAVE: {
-		for (Variant item : _renderer_result->get_root()->get_children()) {
-			Node *node = cast_to<Node>(item);
-			if (!temp_owner) {
-				temp_owner = node->get_owner();
+		if (!_renderer_result.is_null()) {
+			for (Variant item : _renderer_result->get_root()->get_children()) {
+				Node *node = cast_to<Node>(item);
+				if (!temp_owner) {
+					temp_owner = node->get_owner();
+				}
 				node->set_owner(nullptr);
 			}
 		}
 	} break;
 	case NOTIFICATION_EDITOR_POST_SAVE: {
-		for (Variant item : _renderer_result->get_root()->get_children()) {
-			Node *node = cast_to<Node>(item);
-			if (temp_owner) {
-				node->set_owner(temp_owner);
+		if (!_renderer_result.is_null()) {
+			for (Variant item : _renderer_result->get_root()->get_children()) {
+				Node *node = cast_to<Node>(item);
+				if (temp_owner) {
+					node->set_owner(temp_owner);
+				}
 			}
+			temp_owner = nullptr;
 		}
-		temp_owner = nullptr;
 	} break;
 	}
 }

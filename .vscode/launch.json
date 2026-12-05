@@ -16,7 +16,7 @@
       "stopAtEntry": false,
       "environment": [],
 	//   "stdio": null,
-      "preLaunchTask": "Build Scons No Dev Debug"
+      "preLaunchTask": "Build Scons Dev Debug"
     },
     {
       "name": "C/C++ Runner: Debug Session",
